@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Management</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="win">
+  <div class="titlebar"><span>Employee Management</span>
+    <div class="themes" role="group" aria-label="Choose theme">
+      <button type="button" class="sw" data-theme="blue" title="Classic Blue" aria-label="Classic Blue theme"></button>
+      <button type="button" class="sw" data-theme="neon" title="Dark Neon" aria-label="Dark Neon theme"></button>
+      <button type="button" class="sw" data-theme="light" title="Light Clean" aria-label="Light Clean theme"></button>
+      <button type="button" class="sw" data-theme="aurora" title="Aurora" aria-label="Aurora theme"></button>
+      <button type="button" class="sw" data-theme="sunset" title="Sunset" aria-label="Sunset theme"></button>
+    </div><b>✕</b></div>
+
+  <header class="banner">
+    <svg viewBox="0 0 1000 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="#bfe6ff" stroke-width="1.2" fill="none">
+        <path d="M0 100 L120 40 L260 90 L380 30 L520 80 L660 25 L800 85 L920 35 L1000 70"/>
+        <path d="M120 40 L200 135 L260 90 M380 30 L450 130 L520 80 M660 25 L720 125 L800 85"/>
+      </g>
+      <g fill="#e6f6ff"><circle cx="120" cy="40" r="5"/><circle cx="260" cy="90" r="4"/><circle cx="380" cy="30" r="5"/><circle cx="520" cy="80" r="4"/><circle cx="660" cy="25" r="5"/><circle cx="800" cy="85" r="4"/><circle cx="920" cy="35" r="5"/><circle cx="200" cy="135" r="3"/><circle cx="450" cy="130" r="3"/><circle cx="720" cy="125" r="3"/></g>
+    </svg>
+    <h1>EMPLOYEE MANAGEMENT</h1>
+    <div class="idbox">
+      <label for="empId">Employee ID</label><input id="empId" readonly>
+      <label>Total Employees</label><output id="count">0</output>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" id="btn-emp" data-tab="emp">Employee Detail</button>
+    <button class="tab" role="tab" id="btn-sal" data-tab="sal">Salary Detail</button>
+    <button class="tab" role="tab" id="btn-list" data-tab="list">Employee List</button>
+  </nav>
+
+  <main class="panel">
+    <form id="form" novalidate>
+      <div class="editbar" id="editBar" hidden><span id="editText"></span><button type="button" class="btn sm" id="cancelEdit">Cancel edit</button></div>
+      <section class="tabpanel" id="tab-emp">
+        <div class="grid2" id="gridEmp"></div>
+        <div class="warn" id="dupWarn">An employee with this name already exists. Press the save button again to continue anyway.</div>
+        <div class="actions">
+          <button type="submit" class="btn primary saveBtn">Save Employee</button>
+          <button type="button" class="btn" id="clearBtn">Clear</button>
+        </div>
+      </section>
+      <section class="tabpanel" id="tab-sal" hidden>
+        <div class="grid2" id="gridSal"></div>
+        <div class="actions"><button type="submit" class="btn primary saveBtn">Save Employee</button></div>
+      </section>
+    </form>
+
+    <section class="tabpanel" id="tab-list" hidden>
+      <div class="search">
+        <input id="search" type="text" maxlength="1" autocomplete="off" placeholder="A" aria-label="First letter of employee name">
+        <span>Type the first letter of a name to filter.</span>
+        <span id="note"></span>
+      </div>
+      <div class="cards" id="cards" aria-live="polite"></div>
+    </section>
+  </main>
+</div>
+
+<input type="file" id="cardPhotoInput" accept="image/*" hidden>
+
+<div class="overlay" id="delOverlay">
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="delTitle">
+    <h2 id="delTitle">Remove employee?</h2>
+    <p id="delText"></p>
+    <div class="actions"><button class="btn" id="cancelDel">Cancel</button><button class="btn danger" id="confirmDel">Remove</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="histOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="histTitle">
+    <h2 id="histTitle">Edit history</h2>
+    <div id="histBody"></div>
+    <div class="actions"><button class="btn" id="closeHist">Close</button></div>
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
